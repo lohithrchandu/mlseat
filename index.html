@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111019">
+  <title>MLseat — Movie Seat Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="MLseat home"><span class="brand-icon">M</span>ML<span>seat</span></a>
+    <div class="cinema-label"><span class="live-dot"></span> YOUR PRIVATE CINEMA</div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">PICK A FILM. PICK YOUR SEATS.</p>
+      <h1>Make it a <span>movie night.</span></h1>
+      <p class="subheading">Find your film, settle into your favourite seats, and enjoy the show.</p>
+      <p class="preview-note">Stage 2 · Choose a movie, date, and showtime</p>
+    </section>
+
+    <section class="panel movies-panel" aria-labelledby="movies-heading">
+      <div class="panel-heading">
+        <div><p class="step">01 <span>·</span> THE LINEUP</p><h2 id="movies-heading">Now showing</h2></div>
+        <span class="heading-meta">4 FILMS</span>
+      </div>
+      <div class="movie-grid" id="movie-grid" aria-live="polite"></div>
+      <div class="date-row">
+        <div class="date-choice">
+          <p class="side-label">CHOOSE A DATE</p>
+          <div class="date-picker" id="date-picker" aria-label="Show dates"></div>
+        </div>
+        <p class="selection-message" id="selection-message" role="status">Pick a movie and showtime to continue.</p>
+      </div>
+    </section>
+
+    <section class="panel booking-panel" aria-labelledby="seats-heading">
+      <div class="panel-heading booking-heading">
+        <div><p class="step">02 <span>·</span> YOUR SEATS</p><h2 id="seats-heading">Choose your view</h2></div>
+        <div class="selected-show"><strong id="selected-movie-name">Avengers: Endgame</strong><span id="selected-show-date">Today</span><span id="selected-showtime">7:15 PM</span></div>
+      </div>
+      <div class="seat-layout">
+        <div class="seat-area">
+          <div class="screen-wrap"><div class="screen"></div><span>SCREEN</span></div>
+          <div class="seat-map" id="seat-map" role="group" aria-label="8 rows by 10 seats"></div>
+          <div class="seat-legend"><span><i class="legend-seat legend-available"></i> Available</span><span><i class="legend-seat legend-selected"></i> Selected</span><span><i class="legend-seat legend-booked"></i> Booked</span></div>
+          <p class="seat-message" id="seat-message" role="status">Choose up to 6 seats.</p>
+        </div>
+        <aside class="booking-side">
+          <div class="class-prices"><p class="side-label">TICKET CLASSES</p><div><span><i class="class-dot silver-dot"></i> Silver</span><strong>₹180</strong></div><div><span><i class="class-dot gold-dot"></i> Gold</span><strong>₹260</strong></div><div><span><i class="class-dot platinum-dot"></i> Platinum</span><strong>₹340</strong></div></div>
+          <div class="summary-box"><p class="side-label">BOOKING SUMMARY</p><div class="summary-seats"><span>Selected seats</span><strong id="selected-seats-list">None</strong></div><div class="summary-seats"><span>Price per seat</span><strong class="price-breakdown" id="price-per-seat-list">—</strong></div><div class="summary-total"><span>Total</span><strong id="total-price">₹0</strong></div><p class="seat-limit">Choose up to 6 seats per booking.</p></div>
+          <form class="booking-form" id="booking-form" novalidate>
+            <label for="customer-name">YOUR NAME</label><input id="customer-name" name="name" type="text" placeholder="e.g. Alex Morgan" maxlength="60" autocomplete="name" required>
+            <label for="customer-phone">10-DIGIT PHONE NUMBER</label><input id="customer-phone" name="phone" type="tel" placeholder="e.g. 9876543210" minlength="10" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel" required>
+            <p class="inline-message" id="booking-message" role="status">Enter your details to confirm your seats.</p>
+            <button class="button button-primary" type="submit">Confirm booking <span>→</span></button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <section class="panel ticket-panel" id="ticket-panel" aria-labelledby="ticket-heading" hidden>
+        <div class="panel-heading"><div><p class="step">03 <span>·</span> YOUR TICKET</p><h2 id="ticket-heading">You’re all set.</h2></div><span class="ticket-stamp">BOOKED</span></div>
+        <p class="ticket-copy" id="ticket-copy">Your booking confirmation.</p>
+        <div class="ticket">
+          <div class="ticket-main"><span class="ticket-label" id="ticket-admit">MLSEAT · ADMIT ONE</span><h3 id="ticket-movie">Movie title</h3><p id="ticket-showtime">Show date · showtime</p><div class="ticket-meta"><span>SEATS<strong id="ticket-seats">—</strong></span><span>PAID<strong id="ticket-total">₹0</strong></span></div></div>
+          <div class="ticket-id"><span>BOOKING ID</span><strong id="ticket-booking-id">—</strong><div class="fake-code" aria-hidden="true"></div></div>
+        </div>
+        <button class="button button-outline" type="button" disabled>Print ticket</button>
+      </section>
+
+      <section class="panel bookings-panel" aria-labelledby="bookings-heading">
+        <div class="panel-heading"><div><p class="step">04 <span>·</span> YOUR PLANS</p><h2 id="bookings-heading">My bookings</h2></div><span class="heading-meta" id="booking-count">0 BOOKINGS</span></div>
+        <div class="bookings-list" id="bookings-list"></div>
+        <p class="inline-message" id="bookings-message" role="status">Bookings are saved in this browser.</p>
+        <p class="cancel-note">Canceling a booking will release its seats.</p>
+      </section>
+    </section>
+  </main>
+  <footer class="footer"><span>MLSEAT</span><span>YOUR NIGHT. YOUR SEATS.</span></footer>
+  <script src="data.js"></script>
+  <script src="booking.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
